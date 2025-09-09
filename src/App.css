@@ -1,38 +1,161 @@
-.App {
-  text-align: center;
+/* General Layout */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ece5dd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Room Entry Section */
+.room {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 12px;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.room label {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.room input {
+  padding: 10px;
+  border: 2px solid #25d366;
+  border-radius: 8px;
+  width: 250px;
+  outline: none;
+  font-size: 1rem;
+}
+
+.room button {
+  padding: 10px 20px;
+  border: none;
+  background: #25d366;
   color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.App-link {
-  color: #61dafb;
+.room button:hover {
+  background: #20b954;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Chat container (whatever <Chat /> renders will sit here) */
+.chat {
+  width: 100%;
+  max-width: 450px;
+  height: 85vh;
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Messages area */
+.chat > div {
+  flex: 1;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  background: #ece5dd;
+}
+
+/* Each direct child inside .chat (message bubbles) */
+.chat > div > p {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+/* Sender messages (align right, green bubble) */
+.chat > div > p:nth-child(even) {
+  align-self: flex-end;
+  background: #dcf8c6;
+  border-bottom-right-radius: 2px;
+}
+
+/* Receiver messages (align left, white bubble) */
+.chat > div > p:nth-child(odd) {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-bottom-left-radius: 2px;
+}
+
+/* Input area (last child in .chat) */
+.chat > form {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: #f0f0f0;
+  border-top: 1px solid #ddd;
+}
+
+.chat > form input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 1rem;
+}
+
+.chat > form button {
+  margin-left: 10px;
+  background: #25d366;
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.chat > form button:hover {
+  background: #20b954;
+}
+
+/* Sign Out */
+.sign-out {
+  padding: 10px;
+  text-align: center;
+  background: #fff;
+  border-top: 1px solid #ddd;
+}
+
+.sign-out button {
+  background: #ff5252;
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.sign-out button:hover {
+  background: #e64545;
 }
